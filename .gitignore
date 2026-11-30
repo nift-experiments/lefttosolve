@@ -1,0 +1,7 @@
+.nift/.lock
+
+.nift/public/
+/public/
+/node_modules/
+/.env
+/.env.local
