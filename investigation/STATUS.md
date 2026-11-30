@@ -9,3 +9,7 @@ Keep Vinext, React, TypeScript and the Worker for dynamic pages and APIs. Prove 
 The final experiment will report native deployable builds and equivalent
 static-generation workloads separately. Published measurements belong on
 the same Linode using all available cores, with raw results retained.
+
+The hybrid build now moves robots.txt generation to Nift and puts the
+generated file in the Cloudflare asset bundle. Vinext and React retain
+the application pages and APIs. This is the first migrated static surface.

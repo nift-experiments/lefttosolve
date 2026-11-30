@@ -62,3 +62,21 @@ did not establish live desk, authentication or mutation parity.
 Use `tools/verify-upstream.sh /path/to/disposable/pinned/checkout` to
 reproduce the build and smoke checks. It runs the pinned environment
 locally. Its output is not a published benchmark.
+
+## Instrumented developer-machine build
+
+GNU `time -v` measured a successful, unchanged production build at the pinned
+upstream commit on Node v24.22.0. Dependencies were already installed.
+
+| Command | Wall time | Peak RSS (KiB) |
+| --- | ---: | ---: |
+| `npm run build:vinext` | 13.21 s | 1,959,600 |
+| `node scripts/build_statements.mjs` | 0.50 s | 245,736 |
+| `node scripts/build_data.mjs` | 2.42 s | 1,226,000 |
+| `vite build` | 8.92 s | 2,471,500 |
+
+The stages were instrumented in a separate sequential run. They are independent
+observations and are not summed to reproduce the full run. GNU time's peak RSS
+is not simultaneous process-tree memory. See the raw [timing records](evidence/).
+These figures are developer diagnostics. The Linode experiment will measure
+dependency installation separately and use the same host for all three builds.

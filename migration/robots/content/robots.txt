@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/desk/
+Disallow: /api/verdict
+
+Sitemap: https://lefttosolve.com/sitemap.xml
