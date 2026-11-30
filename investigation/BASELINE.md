@@ -21,3 +21,44 @@ represent different workloads.
 
 The source route patterns comprise 37 page modules and 23 handlers. Bracketed
 segments are parameterized routes. See [route inventory](ROUTES.md).
+
+## Verified catalogue artifacts
+
+The unchanged statement and catalogue generation stages completed locally.
+Generated `data/gen/cards.json` contains **62,636 distinct problem IDs**.
+
+| Kind | Cards |
+| --- | ---: |
+| Open | 21,367 |
+| Known | 6,720 |
+| Warm-up | 82 |
+| Unformalized | 34,467 |
+
+The pipeline reports 24,245 formalized statements. It generates the compact
+card index, two D1 SQL files and a map asset. These counts are catalogue
+artifacts, rather than a static HTML file count.
+
+The Node 22.22.1 build stops when Cloudflare loads `cloudflare.config.ts`.
+Enabling experimental stripping on the system binary also fails because
+that binary was built without TypeScript support. The full baseline needs
+a supported Node build and an isolated local Worker with the generated D1
+fixtures. The developer-machine attempts are diagnostic and excluded from
+Linode benchmark results.
+
+## Local Vinext build and seeded Worker smoke
+
+The pinned production build passed under Node v24.22.0 with stock
+`npm run build:vinext`. The build requires a loopback listener. Vinext
+reported 23 handlers, 16 ISR routes, 5 dynamic routes and 16 routes it
+could not classify. There were no HTML files under the build output directory
+`dist`. These classifications describe route patterns rather than available IDs.
+
+Local D1 was seeded from both generated SQL files. The homepage, a core
+problem page, a MathOverflow problem page, the core agent text route and
+the core problem API returned non-empty successful responses on loopback.
+Supabase and contribution-signing credentials were absent. The smoke test
+did not establish live desk, authentication or mutation parity.
+
+Use `tools/verify-upstream.sh /path/to/disposable/pinned/checkout` to
+reproduce the build and smoke checks. It runs the pinned environment
+locally. Its output is not a published benchmark.
